@@ -1,7 +1,7 @@
 expected_repos:
   - osac-aap
 expected_files:
-  - job_templates.yaml
+  - collections/ansible_collections/osac/config_as_code/roles/aap/vars/controller.yml
 bug_category: config-change
 difficulty: easy
 multi_repo: false
