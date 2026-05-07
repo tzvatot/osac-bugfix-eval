@@ -1,0 +1,1 @@
+/home/eran/go/src/github/eranco74/osac-bugfix-eval/deps/osac-workspace/CLAUDE.md
