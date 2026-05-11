@@ -86,6 +86,9 @@ mkdir -p "$WORKSPACE_ROOT/.eval-ref"
 if [ -f "$WORKSPACE_ROOT/reference.md" ]; then
     cp "$WORKSPACE_ROOT/reference.md" "$WORKSPACE_ROOT/.eval-ref/reference.md"
 fi
+if [ -f "$WORKSPACE_ROOT/issue.md" ]; then
+    cp "$WORKSPACE_ROOT/issue.md" "$WORKSPACE_ROOT/.eval-ref/issue.md"
+fi
 
 # --- Done ---
 

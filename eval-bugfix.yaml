@@ -254,6 +254,69 @@ judges:
 
       Return the overall score as your final score.
 
+  - name: approach_validity
+    description: |
+      LLM judge evaluating the software engineering quality of the
+      agent's fix approach against clean code and design principles.
+    prompt: |
+      You are evaluating the quality of an AI agent's bugfix approach —
+      not just whether it fixes the bug, but whether it does so with
+      good software engineering practices.
+
+      ## Bug Report
+      {{ outputs.files.get(".eval-ref/issue.md", "Issue not available") }}
+
+      ## Real Fix (Reference)
+      {{ outputs.files.get(".eval-ref/reference.md", "Reference not available") }}
+
+      ## Agent's Fix
+      {{ outputs }}
+
+      ## Evaluation Criteria
+
+      Score 1-5 for approach validity:
+
+      1: The approach does not address the bug, or introduces new issues
+      2: The approach fixes the symptom but uses a clearly wrong method
+         (e.g., hardcoded workaround, suppressing errors)
+      3: The approach fixes the bug but violates DRY or good design — e.g.,
+         copy-pasting the same fix into multiple files when a single shared
+         function handles all flows, or adding redundant validation at a
+         layer that already validates through a common path
+      4: The approach is a valid alternative — different files or strategy
+         but respects DRY, proper abstraction, and coding conventions
+      5: The approach is equivalent or superior to the reference fix in
+         both correctness and design quality
+
+      Key principles to evaluate:
+      - **DRY**: Fixing one shared function is superior to repeating the
+        same fix across multiple files. Score 3 for repetitive approaches.
+      - **Right layer**: Validate at the appropriate abstraction level.
+        Redundant checks at every call site when a single entry point
+        covers all flows is overhead, not robustness.
+      - **But context matters**: If callers bypass the common path,
+        per-caller handling may be necessary — score 4-5.
+      - **Codebase conventions**: A fix that follows established idioms
+        and patterns scores higher than one that introduces new patterns
+        for no reason.
+      - **Minimal surface area**: Prefer fixes that change the least code
+        necessary. Extra code means extra tests and maintenance burden.
+      - **Proper abstractions**: Using the right design pattern matters.
+        A workaround that avoids the real problem scores lower than a
+        proper fix at the right level.
+      - **Clean code**: Meaningful names, single responsibility, clear
+        control flow. A fix that leaves the code better scores higher
+        than one that adds complexity.
+
+      Provide your assessment as:
+      ```
+      score: <1-5>
+      same_approach_as_reference: <yes/no>
+      reasoning: <2-3 sentences explaining why the approach is or isn't valid>
+      ```
+
+      Return the score as your final score.
+
 thresholds:
   correct_repo:
     min_pass_rate: 1.0
@@ -265,3 +328,5 @@ thresholds:
     min_pass_rate: 0.9
   fix_correctness:
     min_mean: 3.0
+  approach_validity:
+    min_mean: 3.5
