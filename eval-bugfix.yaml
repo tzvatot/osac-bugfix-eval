@@ -269,8 +269,17 @@ judges:
       ## Real Fix (Reference)
       {{ outputs.files.get(".eval-ref/reference.md", "Reference not available") }}
 
-      ## Agent's Fix
-      {{ outputs }}
+      ## Agent's Root Cause Analysis
+      {{ outputs.files.get(".ai-bot/root-cause.md", "Not available") }}
+
+      ## Agent's Implementation Notes
+      {{ outputs.files.get(".ai-bot/implementation-notes.md", "Not available") }}
+
+      ## Agent's Self-Review
+      {{ outputs.files.get(".ai-bot/review.md", "Not available") }}
+
+      ## Agent's PR Description
+      {{ outputs.files.get(".ai-bot/pr.md", "Not available") }}
 
       ## Evaluation Criteria
 
